@@ -17,9 +17,10 @@ Open the printed local URL in a browser.
 
 | Unit | Cost | Health | Damage | Range | Notes |
 |------|------|--------|--------|-------|-------|
-| Swordsman | 25g | 60 | 8 | 30 | Fast, cheap |
-| Spearman | 40g | 80 | 12 | 55 | Outranges others |
-| Sword Wrath | 60g | 150 | 20 | 35 | Tanky heavy hitter |
+| Swordmen | 15g | 60 | 8 | 30 | Cheap fast fighter |
+| Spearmen | 30g | 80 | 12 | 55 | Shielded, outranges swordsmen |
+| Magikill | 60g | 70 | 15 | 120 | Ranged magic attacker |
+| Giant | 100g | 300 | 30 | 40 | Slow, heavily armored tank |
 
 Gold trickles in continuously. Pick a difficulty on the start screen:
 

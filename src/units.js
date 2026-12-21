@@ -1,34 +1,48 @@
 // Unit type definitions.
 
 export const UNIT_TYPES = {
-  swordsman: {
-    name: 'Swordsman',
-    cost: 25,
+  swordmen: {
+    key: 'swordmen',
+    name: 'Swordmen',
+    cost: 15,
     health: 60,
     damage: 8,
     range: 30,
     speed: 60,
     attackCooldown: 0.8,
-    color: '#ff6b6b',
+    scale: 1,
   },
-  spearman: {
-    name: 'Spearman',
-    cost: 40,
+  spearmen: {
+    key: 'spearmen',
+    name: 'Spearmen',
+    cost: 30,
     health: 80,
     damage: 12,
     range: 55,
     speed: 50,
     attackCooldown: 1.2,
-    color: '#4ecdc4',
+    scale: 1,
   },
-  swordwrath: {
-    name: 'Sword Wrath',
+  magikill: {
+    key: 'magikill',
+    name: 'Magikill',
     cost: 60,
-    health: 150,
-    damage: 20,
-    range: 35,
+    health: 70,
+    damage: 15,
+    range: 120,
     speed: 45,
-    attackCooldown: 1.0,
-    color: '#ffd93d',
+    attackCooldown: 1.5,
+    scale: 1,
+  },
+  giant: {
+    key: 'giant',
+    name: 'Giant',
+    cost: 100,
+    health: 300,
+    damage: 30,
+    range: 40,
+    speed: 30,
+    attackCooldown: 1.5,
+    scale: 1.5,
   },
 };

@@ -1,4 +1,4 @@
-// A single stick figure soldier.
+// A single stick figure soldier, drawn to match each unit's design.
 
 export class StickUnit {
   constructor(type, x, y, team) {
@@ -65,6 +65,8 @@ export class StickUnit {
   draw(ctx) {
     ctx.save();
     ctx.translate(this.x, this.y);
+    const s = this.type.scale || 1;
+    ctx.scale(s, s);
 
     if (this.state === 'dead') {
       // Fall over
@@ -73,11 +75,12 @@ export class StickUnit {
       ctx.globalAlpha = Math.max(0, 1 - this.deathTimer * 0.5);
     }
 
-    ctx.strokeStyle = this.type.color;
+    ctx.strokeStyle = '#1f2937';
     ctx.lineWidth = 3;
     ctx.lineCap = 'round';
 
     const dir = this.direction;
+    const fighting = this.state === 'fighting';
 
     // Body
     ctx.beginPath();
@@ -99,44 +102,145 @@ export class StickUnit {
     ctx.lineTo(6 - legSwing, 20);
     ctx.stroke();
 
-    // Arms + weapon
-    if (this.state === 'fighting') {
-      // Weapon swing
-      const swing = Math.sin(this.attackTimer * 20) * 0.5;
-      ctx.save();
-      ctx.translate(dir * 4, -22);
-      ctx.rotate(dir * (-0.5 + swing));
-      ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.lineTo(dir * 25, 0);
-      ctx.stroke();
-      ctx.restore();
-    } else {
-      // Marching arms
-      const armSwing = Math.sin(this.walkPhase) * 6;
-      ctx.beginPath();
-      ctx.moveTo(0, -22);
-      ctx.lineTo(dir * 8 + armSwing, -10);
-      ctx.stroke();
-      // Weapon held back
-      ctx.beginPath();
-      ctx.moveTo(0, -22);
-      ctx.lineTo(-dir * 6, -12);
-      ctx.lineTo(-dir * 6, -32);
-      ctx.stroke();
-    }
+    // Front arm
+    const armSwing = this.state === 'marching' ? Math.sin(this.walkPhase) * 6 : 0;
+    ctx.beginPath();
+    ctx.moveTo(0, -22);
+    ctx.lineTo(dir * 8 + armSwing, -10);
+    ctx.stroke();
+
+    this.drawGear(ctx, dir, fighting);
 
     ctx.restore();
 
     // Health bar
     if (this.state !== 'dead' && this.health < this.maxHealth) {
-      const barWidth = 30;
+      const barWidth = 30 * s;
       const barX = this.x - barWidth / 2;
-      const barY = this.y - 55;
+      const barY = this.y - 58 * s;
       ctx.fillStyle = '#333';
       ctx.fillRect(barX - 1, barY - 1, barWidth + 2, 6);
       ctx.fillStyle = this.team === 'player' ? '#4caf50' : '#f44336';
       ctx.fillRect(barX, barY, barWidth * (this.health / this.maxHealth), 4);
+    }
+  }
+
+  drawGear(ctx, dir, fighting) {
+    const swing = fighting ? Math.sin(this.attackTimer * 20) * 0.5 : 0;
+    switch (this.type.key) {
+      case 'spearmen': {
+        // Roman helmet with red plume
+        ctx.strokeStyle = '#9ca3af';
+        ctx.beginPath();
+        ctx.arc(0, -38, 7, Math.PI, 0);
+        ctx.stroke();
+        ctx.strokeStyle = '#dc2626';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(0, -45);
+        ctx.quadraticCurveTo(-dir * 8, -52, -dir * 15, -46);
+        ctx.stroke();
+        ctx.lineWidth = 3;
+        // Shield
+        ctx.fillStyle = '#9ca3af';
+        ctx.beginPath();
+        ctx.arc(dir * 9, -16, 8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        // Spear
+        ctx.strokeStyle = '#4b5563';
+        ctx.beginPath();
+        if (fighting) {
+          ctx.moveTo(dir * 4, -20);
+          ctx.lineTo(dir * 48, -20 + swing * 10);
+        } else {
+          ctx.moveTo(-dir * 8, 10);
+          ctx.lineTo(-dir * 8, -50);
+        }
+        ctx.stroke();
+        break;
+      }
+      case 'magikill': {
+        // Pointed hat with blue tip
+        ctx.fillStyle = '#a16207';
+        ctx.beginPath();
+        ctx.moveTo(-9, -43);
+        ctx.lineTo(9, -43);
+        ctx.lineTo(-dir * 4, -68);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#38bdf8';
+        ctx.beginPath();
+        ctx.arc(-dir * 4, -68, 3, 0, Math.PI * 2);
+        ctx.fill();
+        // Staff with glowing orb
+        ctx.strokeStyle = '#a16207';
+        ctx.beginPath();
+        ctx.moveTo(dir * 10, 15);
+        ctx.lineTo(dir * 10, -40);
+        ctx.stroke();
+        ctx.fillStyle = '#38bdf8';
+        ctx.beginPath();
+        ctx.arc(dir * 10, -44, fighting ? 6 : 4, 0, Math.PI * 2);
+        ctx.fill();
+        break;
+      }
+      case 'giant': {
+        // Horned helmet
+        ctx.strokeStyle = '#9ca3af';
+        ctx.beginPath();
+        ctx.arc(0, -38, 7, Math.PI, 0);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(-6, -42);
+        ctx.lineTo(-12, -52);
+        ctx.moveTo(6, -42);
+        ctx.lineTo(12, -52);
+        ctx.stroke();
+        // Glowing eyes
+        ctx.fillStyle = '#facc15';
+        ctx.beginPath();
+        ctx.arc(dir * 2, -38, 1.5, 0, Math.PI * 2);
+        ctx.arc(dir * 5, -38, 1.5, 0, Math.PI * 2);
+        ctx.fill();
+        // Flaming sword
+        ctx.save();
+        ctx.translate(dir * 4, -22);
+        ctx.rotate(dir * (-0.5 + swing));
+        ctx.strokeStyle = '#9ca3af';
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(dir * 25, 0);
+        ctx.stroke();
+        ctx.strokeStyle = '#f97316';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(dir * 8, -3);
+        ctx.quadraticCurveTo(dir * 16, -10, dir * 26, -4);
+        ctx.stroke();
+        ctx.restore();
+        break;
+      }
+      default: {
+        // Swordmen: plain sword
+        ctx.strokeStyle = '#9ca3af';
+        if (fighting) {
+          ctx.save();
+          ctx.translate(dir * 4, -22);
+          ctx.rotate(dir * (-0.5 + swing));
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(dir * 25, 0);
+          ctx.stroke();
+          ctx.restore();
+        } else {
+          ctx.beginPath();
+          ctx.moveTo(0, -22);
+          ctx.lineTo(-dir * 6, -12);
+          ctx.lineTo(-dir * 6, -32);
+          ctx.stroke();
+        }
+      }
     }
   }
 }
