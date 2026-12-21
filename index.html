@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stick War</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game">
+    <canvas id="canvas" width="960" height="540"></canvas>
+    <div id="hud">
+      <div id="gold">Gold: 100</div>
+      <div id="buttons">
+        <button data-unit="swordsman">Swordsman<br>25g</button>
+        <button data-unit="spearman">Spearman<br>40g</button>
+        <button data-unit="swordwrath">Sword Wrath<br>60g</button>
+      </div>
+    </div>
+    <div id="start" class="overlay">
+      <h1>Stick War</h1>
+      <div class="overlay-buttons">
+        <button data-difficulty="easy">Easy</button>
+        <button data-difficulty="hard">Hard</button>
+        <button data-difficulty="impossible">Impossible</button>
+      </div>
+    </div>
+    <div id="gameover" class="overlay hidden">
+      <h1 id="result"></h1>
+      <div class="overlay-buttons">
+        <button id="restart">Play again</button>
+        <button id="change-difficulty">Change difficulty</button>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

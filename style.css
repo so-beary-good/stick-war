@@ -1,0 +1,96 @@
+body {
+  margin: 0;
+  background: #1a1a2e;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-family: sans-serif;
+}
+
+#game {
+  position: relative;
+}
+
+canvas {
+  background: linear-gradient(#87ceeb 0%, #87ceeb 70%, #6b8e23 70%, #6b8e23 100%);
+  border: 2px solid #333;
+  display: block;
+}
+
+#hud {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  pointer-events: none;
+}
+
+#gold {
+  background: rgba(0, 0, 0, 0.6);
+  color: #ffd700;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+#buttons {
+  display: flex;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+#buttons button {
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  border: 2px solid #555;
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+#buttons button:hover {
+  background: rgba(60, 60, 60, 0.9);
+}
+
+#buttons button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  gap: 20px;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.overlay h1 {
+  font-size: 48px;
+  margin: 0;
+}
+
+.overlay-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.overlay-buttons button {
+  font-size: 20px;
+  padding: 12px 24px;
+  cursor: pointer;
+}
