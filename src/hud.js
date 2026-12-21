@@ -6,7 +6,7 @@ export class Hud {
   constructor(onTrain) {
     this.goldEl = document.getElementById('gold');
     this.buttons = {};
-    for (const btn of document.querySelectorAll('#buttons button')) {
+    for (const btn of document.querySelectorAll('#buttons button[data-unit]')) {
       const key = btn.dataset.unit;
       this.buttons[key] = btn;
       btn.addEventListener('click', () => onTrain(key));

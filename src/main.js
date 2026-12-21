@@ -10,7 +10,6 @@ import { QuestionEditor } from './question-editor.js';
 import { QuestionOverlay } from './question-overlay.js';
 
 const QUESTION_REWARD = 40;
-const QUESTION_INTERVAL = 20; // seconds between questions
 
 const canvas = document.getElementById('canvas');
 const ctx = canvas.getContext('2d');
@@ -22,8 +21,12 @@ let battlefield = null;
 let currentDifficulty = 'easy';
 let lastTime = 0;
 let prevUnitCount = 0;
-let questionTimer = QUESTION_INTERVAL;
 let questionActive = false;
+let editorOpen = false;
+
+function isPaused() {
+  return questionActive || editorOpen;
+}
 
 function reset(difficultyKey) {
   currentDifficulty = difficultyKey;
@@ -31,8 +34,8 @@ function reset(difficultyKey) {
   gameoverEl.classList.add('hidden');
   startEl.classList.add('hidden');
   prevUnitCount = 0;
-  questionTimer = QUESTION_INTERVAL;
   questionActive = false;
+  editorOpen = false;
 }
 
 for (const btn of document.querySelectorAll('[data-difficulty]')) {
@@ -48,17 +51,42 @@ document.getElementById('change-difficulty').addEventListener('click', () => {
 
 const editor = new QuestionEditor(() => {
   editor.close();
-  startEl.classList.remove('hidden');
+  editorOpen = false;
+  if (!battlefield) {
+    startEl.classList.remove('hidden');
+  }
 });
+
+function openEditor() {
+  editorOpen = true;
+  editor.open();
+}
 
 document.getElementById('edit-questions').addEventListener('click', () => {
   startEl.classList.add('hidden');
-  editor.open();
+  openEditor();
+});
+
+// HUD buttons: ask a saved question on demand, or add a new one.
+// No random popups — everything is player-triggered.
+document.getElementById('ask-question').addEventListener('click', () => {
+  if (!battlefield || battlefield.gameOver || isPaused()) return;
+  const questions = QuestionStore.load();
+  if (questions.length === 0) {
+    openEditor();
+    return;
+  }
+  questionActive = true;
+  questionOverlay.ask(QuestionStore.random(questions));
+});
+
+document.getElementById('add-question').addEventListener('click', () => {
+  if (!battlefield || battlefield.gameOver || editorOpen) return;
+  openEditor();
 });
 
 const questionOverlay = new QuestionOverlay(QUESTION_REWARD, (correct) => {
   questionActive = false;
-  questionTimer = QUESTION_INTERVAL;
   if (correct && battlefield) {
     battlefield.gold += QUESTION_REWARD;
     Sounds.coin();
@@ -68,7 +96,7 @@ const questionOverlay = new QuestionOverlay(QUESTION_REWARD, (correct) => {
 });
 
 const hud = new Hud((unitKey) => {
-  if (!battlefield) return;
+  if (!battlefield || isPaused()) return;
   const type = UNIT_TYPES[unitKey];
   if (battlefield.trainPlayerUnit(type)) {
     Sounds.train();
@@ -84,28 +112,12 @@ function checkSounds() {
   prevUnitCount = deadCount;
 }
 
-function maybeAskQuestion(dt) {
-  if (questionActive || battlefield.gameOver) return;
-  questionTimer -= dt;
-  if (questionTimer > 0) return;
-  const questions = QuestionStore.load();
-  if (questions.length === 0) {
-    questionTimer = QUESTION_INTERVAL;
-    return;
-  }
-  questionActive = true;
-  questionOverlay.ask(QuestionStore.random(questions));
-}
-
 function loop(time) {
   const dt = Math.min((time - lastTime) / 1000, 0.05);
   lastTime = time;
 
   if (battlefield) {
-    if (!questionActive) {
-      maybeAskQuestion(dt);
-    }
-    if (!questionActive) {
+    if (!isPaused()) {
       battlefield.update(dt);
       checkSounds();
     }

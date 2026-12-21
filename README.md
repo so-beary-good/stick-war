@@ -32,10 +32,11 @@ Gold trickles in continuously. Pick a difficulty on the start screen:
 
 ## Questions
 
-Optional trivia break: click "Edit questions" on the start screen to add
-multiple-choice questions (4 options each, mark the correct one). They are
-stored in your browser. During a match, a question pops up every 20
-seconds and pauses the battle — a correct answer earns 40 coins.
+Optional trivia, fully player-triggered: click "Edit questions" on the
+start screen (or "+ Add" in the HUD) to write multiple-choice questions —
+4 options each, mark the correct one. They are stored in your browser.
+During a match, click "? Ask" in the HUD to be asked a question; the
+battle pauses while you answer. A correct answer earns 40 coins.
 
 ## Test
 
