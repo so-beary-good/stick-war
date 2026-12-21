@@ -44,4 +44,11 @@ export const Sounds = {
       setTimeout(() => beep(f, 0.3), i * 200)
     );
   },
+  coin() {
+    beep(988, 0.08);
+    setTimeout(() => beep(1319, 0.15), 80);
+  },
+  wrong() {
+    beep(160, 0.25, 'sawtooth');
+  },
 };

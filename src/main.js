@@ -5,6 +5,12 @@ import { Hud } from './hud.js';
 import { UNIT_TYPES } from './units.js';
 import { Sounds } from './audio.js';
 import { DIFFICULTIES } from './difficulty.js';
+import { QuestionStore } from './questions.js';
+import { QuestionEditor } from './question-editor.js';
+import { QuestionOverlay } from './question-overlay.js';
+
+const QUESTION_REWARD = 40;
+const QUESTION_INTERVAL = 20; // seconds between questions
 
 const canvas = document.getElementById('canvas');
 const ctx = canvas.getContext('2d');
@@ -16,6 +22,8 @@ let battlefield = null;
 let currentDifficulty = 'easy';
 let lastTime = 0;
 let prevUnitCount = 0;
+let questionTimer = QUESTION_INTERVAL;
+let questionActive = false;
 
 function reset(difficultyKey) {
   currentDifficulty = difficultyKey;
@@ -23,6 +31,8 @@ function reset(difficultyKey) {
   gameoverEl.classList.add('hidden');
   startEl.classList.add('hidden');
   prevUnitCount = 0;
+  questionTimer = QUESTION_INTERVAL;
+  questionActive = false;
 }
 
 for (const btn of document.querySelectorAll('[data-difficulty]')) {
@@ -34,6 +44,27 @@ document.getElementById('change-difficulty').addEventListener('click', () => {
   battlefield = null;
   gameoverEl.classList.add('hidden');
   startEl.classList.remove('hidden');
+});
+
+const editor = new QuestionEditor(() => {
+  editor.close();
+  startEl.classList.remove('hidden');
+});
+
+document.getElementById('edit-questions').addEventListener('click', () => {
+  startEl.classList.add('hidden');
+  editor.open();
+});
+
+const questionOverlay = new QuestionOverlay(QUESTION_REWARD, (correct) => {
+  questionActive = false;
+  questionTimer = QUESTION_INTERVAL;
+  if (correct && battlefield) {
+    battlefield.gold += QUESTION_REWARD;
+    Sounds.coin();
+  } else {
+    Sounds.wrong();
+  }
 });
 
 const hud = new Hud((unitKey) => {
@@ -53,13 +84,31 @@ function checkSounds() {
   prevUnitCount = deadCount;
 }
 
+function maybeAskQuestion(dt) {
+  if (questionActive || battlefield.gameOver) return;
+  questionTimer -= dt;
+  if (questionTimer > 0) return;
+  const questions = QuestionStore.load();
+  if (questions.length === 0) {
+    questionTimer = QUESTION_INTERVAL;
+    return;
+  }
+  questionActive = true;
+  questionOverlay.ask(QuestionStore.random(questions));
+}
+
 function loop(time) {
   const dt = Math.min((time - lastTime) / 1000, 0.05);
   lastTime = time;
 
   if (battlefield) {
-    battlefield.update(dt);
-    checkSounds();
+    if (!questionActive) {
+      maybeAskQuestion(dt);
+    }
+    if (!questionActive) {
+      battlefield.update(dt);
+      checkSounds();
+    }
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     battlefield.draw(ctx);

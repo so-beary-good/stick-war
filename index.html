@@ -25,6 +25,33 @@
         <button data-difficulty="hard">Hard</button>
         <button data-difficulty="impossible">Impossible</button>
       </div>
+      <button id="edit-questions" class="secondary">Edit questions</button>
+    </div>
+    <div id="editor" class="overlay hidden">
+      <h1>Questions</h1>
+      <div id="question-list"></div>
+      <form id="question-form">
+        <input id="q-text" type="text" placeholder="Question" required>
+        <input class="q-option" type="text" placeholder="Option 1" required>
+        <input class="q-option" type="text" placeholder="Option 2" required>
+        <input class="q-option" type="text" placeholder="Option 3" required>
+        <input class="q-option" type="text" placeholder="Option 4" required>
+        <label>Correct answer
+          <select id="q-correct">
+            <option value="0">Option 1</option>
+            <option value="1">Option 2</option>
+            <option value="2">Option 3</option>
+            <option value="3">Option 4</option>
+          </select>
+        </label>
+        <button type="submit">Add question</button>
+      </form>
+      <button id="editor-close" class="secondary">Back</button>
+    </div>
+    <div id="question" class="overlay hidden">
+      <p id="question-text"></p>
+      <div id="question-options" class="overlay-buttons"></div>
+      <p id="question-feedback"></p>
     </div>
     <div id="gameover" class="overlay hidden">
       <h1 id="result"></h1>

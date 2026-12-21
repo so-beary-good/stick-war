@@ -30,6 +30,13 @@ Gold trickles in continuously. Pick a difficulty on the start screen:
 | Hard | 20 | 100% | every 3–5s |
 | Impossible | 12 | 150% | every 1.5–3s |
 
+## Questions
+
+Optional trivia break: click "Edit questions" on the start screen to add
+multiple-choice questions (4 options each, mark the correct one). They are
+stored in your browser. During a match, a question pops up every 20
+seconds and pauses the battle — a correct answer earns 40 coins.
+
 ## Test
 
 No automated tests yet — open in a browser and play.

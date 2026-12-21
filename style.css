@@ -94,3 +94,53 @@ canvas {
   padding: 12px 24px;
   cursor: pointer;
 }
+
+.overlay input,
+.overlay select {
+  font-size: 16px;
+  padding: 8px;
+  width: 320px;
+  max-width: 80vw;
+}
+
+#question-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+
+#question-list {
+  max-height: 120px;
+  overflow-y: auto;
+  color: #ccc;
+  font-size: 14px;
+}
+
+.q-item {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+}
+
+button.secondary {
+  background: none;
+  border: 1px solid #666;
+  color: #ccc;
+  font-size: 16px;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+#question-text {
+  font-size: 22px;
+  max-width: 600px;
+  text-align: center;
+}
+
+#question-feedback {
+  font-size: 18px;
+  min-height: 24px;
+  margin: 0;
+}
