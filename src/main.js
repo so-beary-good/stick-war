@@ -1,13 +1,13 @@
 // Game entry point: canvas setup, main loop, wiring.
 
-import { Battlefield } from './battlefield.js?v=1';
-import { Hud } from './hud.js?v=1';
-import { UNIT_TYPES } from './units.js?v=1';
-import { Sounds } from './audio.js?v=1';
-import { DIFFICULTIES } from './difficulty.js?v=1';
-import { QuestionStore } from './questions.js?v=1';
-import { QuestionEditor } from './question-editor.js?v=1';
-import { QuestionOverlay } from './question-overlay.js?v=1';
+import { Battlefield } from './battlefield.js?v=2';
+import { Hud } from './hud.js?v=2';
+import { UNIT_TYPES } from './units.js?v=2';
+import { Sounds } from './audio.js?v=2';
+import { DIFFICULTIES } from './difficulty.js?v=2';
+import { QuestionStore } from './questions.js?v=2';
+import { QuestionEditor } from './question-editor.js?v=2';
+import { QuestionOverlay } from './question-overlay.js?v=2';
 
 const QUESTION_REWARD = 40;
 
@@ -81,18 +81,22 @@ document.getElementById('ask-question').addEventListener('click', () => {
 });
 
 document.getElementById('add-question').addEventListener('click', () => {
-  if (!battlefield || battlefield.gameOver || editorOpen) return;
+  if (!battlefield || battlefield.gameOver || isPaused()) return;
   openEditor();
 });
 
-const questionOverlay = new QuestionOverlay(QUESTION_REWARD, (correct) => {
-  questionActive = false;
-  if (correct && battlefield) {
-    battlefield.gold += QUESTION_REWARD;
-    Sounds.coin();
-  } else {
-    Sounds.wrong();
-  }
+const questionOverlay = new QuestionOverlay(QUESTION_REWARD, {
+  onAnswer: (correct) => {
+    if (correct && battlefield) {
+      battlefield.gold += QUESTION_REWARD;
+      Sounds.coin();
+    } else {
+      Sounds.wrong();
+    }
+  },
+  onExit: () => {
+    questionActive = false;
+  },
 });
 
 const hud = new Hud((unitKey) => {

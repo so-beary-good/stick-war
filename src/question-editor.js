@@ -1,7 +1,7 @@
 // Editor overlay: create and delete multiple-choice questions.
 // Each question has 4 options and one marked correct answer.
 
-import { QuestionStore } from './questions.js?v=1';
+import { QuestionStore } from './questions.js?v=2';
 
 export class QuestionEditor {
   constructor(onClose) {
