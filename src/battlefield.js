@@ -1,7 +1,7 @@
 // The battlefield: owns units, spawning, combat resolution, win condition.
 
-import { StickUnit } from './unit.js';
-import { UNIT_TYPES } from './units.js';
+import { StickUnit } from './unit.js?v=1';
+import { UNIT_TYPES } from './units.js?v=1';
 
 export class Battlefield {
   constructor(width, height, difficulty) {

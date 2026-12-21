@@ -1,13 +1,13 @@
 // Game entry point: canvas setup, main loop, wiring.
 
-import { Battlefield } from './battlefield.js';
-import { Hud } from './hud.js';
-import { UNIT_TYPES } from './units.js';
-import { Sounds } from './audio.js';
-import { DIFFICULTIES } from './difficulty.js';
-import { QuestionStore } from './questions.js';
-import { QuestionEditor } from './question-editor.js';
-import { QuestionOverlay } from './question-overlay.js';
+import { Battlefield } from './battlefield.js?v=1';
+import { Hud } from './hud.js?v=1';
+import { UNIT_TYPES } from './units.js?v=1';
+import { Sounds } from './audio.js?v=1';
+import { DIFFICULTIES } from './difficulty.js?v=1';
+import { QuestionStore } from './questions.js?v=1';
+import { QuestionEditor } from './question-editor.js?v=1';
+import { QuestionOverlay } from './question-overlay.js?v=1';
 
 const QUESTION_REWARD = 40;
 

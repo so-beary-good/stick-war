@@ -1,6 +1,6 @@
 // Heads-up display: gold counter and training buttons.
 
-import { UNIT_TYPES } from './units.js';
+import { UNIT_TYPES } from './units.js?v=1';
 
 export class Hud {
   constructor(onTrain) {
